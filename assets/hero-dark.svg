@@ -1,0 +1,40 @@
+<svg width="1200" height="250" viewBox="0 0 1200 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="glow-dark" cx="84%" cy="18%" r="55%">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="accent-line-dark" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5" stop-opacity="0.9" />
+      <stop offset="45%" stop-color="#818CF8" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0" />
+    </linearGradient>
+    <pattern id="grid-dark" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#30363D" stroke-opacity="0.35" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="1199" height="249" rx="12" fill="#0D1117" stroke="#21262D" />
+  <rect x="1" y="1" width="1198" height="248" rx="11" fill="url(#grid-dark)" />
+  <rect x="1" y="1" width="1198" height="248" rx="11" fill="url(#glow-dark)" />
+  <rect x="12" y="1" width="1176" height="2.5" rx="1.25" fill="url(#accent-line-dark)" />
+
+  <!-- Top Eyebrow -->
+  <circle cx="54" cy="54" r="4.5" fill="#818CF8" />
+  <text x="70" y="59" fill="#818CF8" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="13" font-weight="600" letter-spacing="2.2">FULL-STACK &amp; AI ENGINEERING</text>
+
+  <!-- Right Pill -->
+  <rect x="972" y="38" width="176" height="30" rx="15" fill="#161B22" stroke="#30363D" />
+  <text x="1060" y="57" text-anchor="middle" fill="#8B949E" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="12" letter-spacing="1.2">VEKTA LAB · BRAZIL</text>
+
+  <!-- Main Heading -->
+  <text x="48" y="122" fill="#F0F6FC" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="44" font-weight="600" letter-spacing="-1">Thiago Marques</text>
+
+  <!-- Subheading -->
+  <text x="48" y="162" fill="#8B949E" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="19" font-weight="400">TypeScript · Next.js · Node.js · Applied AI — Production-grade web architecture &amp; deterministic LLM workflows.</text>
+
+  <!-- Bottom Divider & Meta -->
+  <line x1="48" y1="194" x2="1152" y2="194" stroke="#21262D" stroke-width="1" />
+  <text x="48" y="223" fill="#C9D1D9" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="13">PostgreSQL · Drizzle / Prisma · Upstash Redis · Vitest &amp; Playwright · DevSecOps</text>
+  <text x="1152" y="223" text-anchor="end" fill="#818CF8" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="13">github.com/code-thiago</text>
+</svg>
