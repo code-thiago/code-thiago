@@ -5,5 +5,3 @@
 </picture>
 
 
-
-[LinkedIn](https://www.linkedin.com/in/thiagoboia/) · [Email](mailto:tthiagoboia2911@gmail.com)
