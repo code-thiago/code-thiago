@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>offline — code-thiago</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 62'%3E%3Crect width='50' height='62' rx='12' fill='%230a0c10'/%3E%3Cg stroke='%23ffffff' stroke-width='4.6' stroke-linecap='round' fill='none'%3E%3Cpath d='M14.2 22.6 A19 19 0 1 0 35.8 22.6'/%3E%3Cpath d='M25 6.5 V33'/%3E%3C/g%3E%3C/svg%3E" />
+  <meta name="description" content="Interactive offline CRT power-button experience for Thiago Marques Boia (code-thiago)." />
+  <style>
+    @font-face {
+      font-family: 'Instrument Serif';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url('https://fonts.gstatic.com/s/instrumentserif/v5/jizBRFtNs2ka5fXjeivQ4LroWlx-6zUTjnTLgNs.woff2') format('woff2');
+    }
+
+    @font-face {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: swap;
+      src: url('https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2') format('woff2');
+    }
+
+    :root {
+      --u: calc(100vw / 1902);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      background: #0a0c10;
+      color: #ffffff;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    .profile-return-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 20;
+      padding: 14px 22px;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .profile-return-link {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(10, 12, 16, 0.36);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: rgba(255, 255, 255, 0.84);
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .profile-return-link:hover,
+    .profile-return-link:focus-visible {
+      background: rgba(10, 12, 16, 0.62);
+      border-color: rgba(255, 255, 255, 0.38);
+      color: #ffffff;
+      outline: none;
+    }
+
+    footer.offline-footer {
+      position: relative;
+      width: 100%;
+      height: 100svh;
+      overflow: hidden;
+      background: #0a0c10;
+      color: #ffffff;
+      isolation: isolate;
+    }
+
+    .sky-canvas {
+      display: none;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      filter: blur(18px);
+      transform: scale(1.08);
+      transform-origin: center;
+    }
+
+    .media-stage {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .scene-poster,
+    .scene-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center bottom;
+      display: block;
+    }
+
+    .scene-video {
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .scene-video.is-ready {
+      opacity: 1;
+    }
+
+    .top-tint {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0) 38%);
+    }
+
+    .fx-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .footer-grid {
+      position: absolute;
+      top: calc(78 * var(--u));
+      left: calc(105 * var(--u));
+      right: calc(105 * var(--u));
+      z-index: 10;
+      display: grid;
+      grid-template-columns: calc(528 * var(--u)) calc(404 * var(--u)) calc(404 * var(--u)) 1fr;
+      align-items: start;
+    }
+
+    .brand-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .power-wordmark {
+      appearance: none;
+      -webkit-appearance: none;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      margin: 0;
+      color: #ffffff;
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-weight: 400;
+      font-size: calc(58 * var(--u));
+      line-height: 1;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: baseline;
+      user-select: none;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .power-wordmark:focus-visible {
+      outline: 2px solid rgba(255, 255, 255, 0.72);
+      outline-offset: 6px;
+      border-radius: 6px;
+    }
+
+    .power-wordmark:active {
+      transform: scale(0.94);
+    }
+
+    .power-o {
+      --lit: 0;
+      display: inline-block;
+      height: 0.76em;
+      width: auto;
+      overflow: visible;
+      transform: translateY(0.08em);
+      margin-right: 0.03em;
+      transition: filter 0.28s ease;
+    }
+
+    .power-wordmark:hover .power-o {
+      filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.75));
+    }
+
+    .power-o-halo {
+      filter: blur(6px);
+      opacity: var(--lit, 0);
+      stroke: #ffffff;
+    }
+
+    .brand-tagline {
+      margin: calc(28 * var(--u)) 0 0;
+      font-family: 'Inter', sans-serif;
+      font-size: calc(19.5 * var(--u));
+      font-weight: 400;
+      line-height: 1.5;
+      max-width: calc(300 * var(--u));
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .brand-copyright {
+      margin: calc(34 * var(--u)) 0 0;
+      font-family: 'Inter', sans-serif;
+      font-size: calc(17 * var(--u));
+      font-weight: 400;
+      line-height: 1.4;
+      color: rgba(255, 255, 255, 0.74);
+    }
+
+    .link-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .col-heading {
+      margin: 0 0 calc(40 * var(--u));
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: calc(35 * var(--u));
+      font-weight: 400;
+      line-height: 1.08;
+      color: #ffffff;
+    }
+
+    .col-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: calc(19 * var(--u));
+    }
+
+    .footer-link {
+      position: relative;
+      display: inline-block;
+      color: rgba(255, 255, 255, 0.92);
+      text-decoration: none;
+      font-family: 'Inter', sans-serif;
+      font-size: calc(19.5 * var(--u));
+      font-weight: 400;
+      line-height: 1.3;
+      padding-bottom: calc(2 * var(--u));
+    }
+
+    .footer-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: calc(-2 * var(--u));
+      height: calc(1.6 * var(--u));
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .footer-link:hover::after,
+    .footer-link:focus-visible::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .footer-link:focus-visible {
+      outline: none;
+    }
+
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(calc(10 * var(--u)));
+      transition:
+        opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+
+    footer.offline-footer.is-revealed .reveal-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 760px) {
+      .profile-return-bar {
+        padding: 12px 16px;
+      }
+
+      footer.offline-footer {
+        height: auto;
+        min-height: 100svh;
+        padding: 64px 24px calc(170vw * 9 / 16 * 0.8);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+      }
+
+      .sky-canvas {
+        display: block;
+      }
+
+      .media-stage {
+        position: absolute;
+        inset: auto auto 0 50%;
+        width: 170%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        transform: translateX(-50%);
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 22%);
+        mask-image: linear-gradient(to bottom, transparent 0%, black 22%);
+      }
+
+      .footer-grid {
+        position: relative;
+        top: auto;
+        left: auto;
+        right: auto;
+        width: 100%;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 24px;
+        row-gap: 32px;
+      }
+
+      .brand-col {
+        grid-column: 1 / -1;
+      }
+
+      .power-wordmark {
+        font-size: 46px;
+      }
+
+      .brand-tagline {
+        margin-top: 14px;
+        font-size: 15px;
+        max-width: 280px;
+      }
+
+      .brand-copyright {
+        margin-top: 18px;
+        font-size: 13px;
+      }
+
+      .col-heading {
+        font-size: 26px;
+        margin-bottom: 16px;
+      }
+
+      .col-links {
+        gap: 12px;
+      }
+
+      .footer-link {
+        font-size: 15px;
+      }
+
+      .footer-link::after {
+        height: 1.5px;
+        bottom: -2px;
+      }
+
+      .reveal-item {
+        transform: translateY(10px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .scene-video {
+        display: none !important;
+      }
+
+      .fx-canvas {
+        display: none !important;
+      }
+
+      .reveal-item {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+
+      .power-wordmark,
+      .power-o,
+      .footer-link::after {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="profile-return-bar">
+    <a class="profile-return-link" href="https://github.com/code-thiago" rel="noopener noreferrer">
+      &#8592; Back to GitHub Profile (code-thiago)
+    </a>
+  </header>
+
+  <footer class="offline-footer" id="offline-footer" data-state="IDLE_BOOT">
+    <canvas class="sky-canvas" id="sky-canvas" aria-hidden="true"></canvas>
+
+    <div class="media-stage" id="media-stage">
+      <img
+        class="scene-poster"
+        id="scene-poster"
+        src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/af6deff1-d678-4dc6-ae24-2880b16cdb20.jpg"
+        alt="Vintage CRT computer on a grassy hill"
+        decoding="async"
+      />
+      <video
+        class="scene-video"
+        id="scene-video"
+        muted
+        playsinline
+        preload="auto"
+        crossorigin="anonymous"
+        poster="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/af6deff1-d678-4dc6-ae24-2880b16cdb20.jpg"
+        aria-hidden="true"
+      ></video>
+    </div>
+
+    <div class="top-tint" aria-hidden="true"></div>
+    <canvas class="fx-canvas" id="fx-canvas" aria-hidden="true"></canvas>
+
+    <div class="footer-grid">
+      <div class="brand-col">
+        <button
+          type="button"
+          class="power-wordmark reveal-item"
+          id="power-toggle"
+          aria-pressed="true"
+          aria-label="Toggle offline mode"
+        >
+          <svg viewBox="0 0 50 62" class="power-o" id="power-o" aria-hidden="true">
+            <g class="power-o-halo" stroke-width="6.4" stroke-linecap="round" fill="none">
+              <path d="M14.2 22.6 A19 19 0 1 0 35.8 22.6" />
+              <path d="M25 6.5 V33" />
+            </g>
+            <g stroke="currentColor" stroke-width="4.6" stroke-linecap="round" fill="none">
+              <path d="M14.2 22.6 A19 19 0 1 0 35.8 22.6" />
+              <path d="M25 6.5 V33" />
+            </g>
+          </svg><span>ffline</span>
+        </button>
+
+        <p class="brand-tagline reveal-item">
+          Everything you need to know before you finally log off.
+        </p>
+
+        <p class="brand-copyright reveal-item">
+          &copy; 2026 OFFLINE, Inc. All rights reserved.
+        </p>
+      </div>
+
+      <nav class="link-col" aria-label="Platform">
+        <h2 class="col-heading reveal-item">Platform</h2>
+        <ul class="col-links">
+          <li class="reveal-item"><a class="footer-link hash-link" href="#manifesto">Manifesto</a></li>
+          <li class="reveal-item"><a class="footer-link hash-link" href="#how-it-works">How it works</a></li>
+          <li class="reveal-item"><a class="footer-link hash-link" href="#pricing">Pricing</a></li>
+          <li class="reveal-item"><a class="footer-link hash-link" href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <nav class="link-col" aria-label="Projects">
+        <h2 class="col-heading reveal-item">Projects</h2>
+        <ul class="col-links">
+          <li class="reveal-item">
+            <a class="footer-link" href="https://github.com/code-thiago/kalinar-agent-galaxy-os" target="_blank" rel="noopener noreferrer">Kalinar OS</a>
+          </li>
+          <li class="reveal-item">
+            <a class="footer-link" href="https://github.com/code-thiago/Escalate" target="_blank" rel="noopener noreferrer">Escalate</a>
+          </li>
+          <li class="reveal-item">
+            <a class="footer-link" href="https://github.com/code-thiago?tab=repositories" target="_blank" rel="noopener noreferrer" title="Private Architecture - View Public Repositories">Second Brain</a>
+          </li>
+          <li class="reveal-item">
+            <a class="footer-link" href="https://github.com/code-thiago/livros-saas" target="_blank" rel="noopener noreferrer">Livros SaaS</a>
+          </li>
+        </ul>
+      </nav>
+
+      <nav class="link-col" aria-label="Social Media">
+        <h2 class="col-heading reveal-item">Social Media</h2>
+        <ul class="col-links">
+          <li class="reveal-item">
+            <a class="footer-link" href="https://github.com/code-thiago" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </li>
+          <li class="reveal-item">
+            <a class="footer-link" href="https://www.linkedin.com/in/thiago-marques-boia/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </li>
+          <li class="reveal-item">
+            <a class="footer-link" href="https://instagram.com/thaigasdeveloper" target="_blank" rel="noopener noreferrer">Instagram</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script type="module">
+    const VIDEO_1080P =
+      'https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/abdab52e-bb1b-477d-ae7c-26c5f8915433.mp4';
+    const VIDEO_720P =
+      'https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/15017aa7-135b-471f-a8a1-42a208bc61b2.mp4';
+
+    const SRC_W = 1920;
+    const SRC_H = 1080;
+    const BOOT_START = 0.6;
+    const ONLINE_PAUSE = 2.3;
+    const ORB_TRIGGER = 4.72;
+    const NIGHT_HOLD = 4.95;
+    const CRT_RECT = { x1: 806, y1: 505, x2: 1077, y2: 724 };
+    const CRT_CORE = { x: 945, y: 594 };
+
+    const footer = document.getElementById('offline-footer');
+    const video = document.getElementById('scene-video');
+    const fxCanvas = document.getElementById('fx-canvas');
+    const skyCanvas = document.getElementById('sky-canvas');
+    const powerBtn = document.getElementById('power-toggle');
+    const powerO = document.getElementById('power-o');
+    const revealItems = Array.from(footer.querySelectorAll('.reveal-item'));
+
+    const fxCtx = fxCanvas.getContext('2d');
+    const skyCtx = skyCanvas.getContext('2d');
+
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let prefersReducedMotion = reducedMotionQuery.matches;
+
+    // Prevent hash anchor links in Platform column from shifting the 100svh scene
+    footer.querySelectorAll('.hash-link').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+      });
+    });
+
+    // Apply 60ms stagger delays to reveal items
+    revealItems.forEach((el, index) => {
+      el.style.transitionDelay = `${index * 60}ms`;
+    });
+
+    // State machine: 'IDLE_BOOT' | 'BOOTING' | 'ONLINE_IDLE' | 'GOING_OFFLINE' | 'OFFLINE_IDLE'
+    let state = 'IDLE_BOOT';
+    let hasObservedArrival = false;
+    let autoplayBlocked = false;
+    let orbSpawnedThisCycle = false;
+    let skySamplingFailed = false;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    let orb = null;
+    let haloDecay = null;
+
+    // Deterministic sky star glints (22 candidates in vy < 460)
+    const stars = Array.from({ length: 22 }, (_, i) => {
+      const seed = (i + 1) * 137.508;
+      const vx = ((Math.sin(seed) * 0.5 + 0.5) * 1820) + 50;
+      const vy = ((Math.cos(seed * 1.37) * 0.5 + 0.5) * 390) + 34;
+      return {
+        vx,
+        vy,
+        phase: (i * 0.83) % (Math.PI * 2),
+        speed: 0.9 + (i % 5) * 0.32,
+        size: 3.5 + (i % 4) * 1.4,
+      };
+    });
+
+    function setState(nextState) {
+      state = nextState;
+      footer.dataset.state = nextState;
+    }
+
+    function setLit(val) {
+      powerO.style.setProperty('--lit', String(Math.max(0, Math.min(1, val))));
+    }
+
+    function cubicInOut(t) {
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    function lerp(a, b, t) {
+      return a + (b - a) * t;
+    }
+
+    function clamp01(v) {
+      return Math.max(0, Math.min(1, v));
+    }
+
+    function hexToRgb(hex) {
+      const n = parseInt(hex.slice(1), 16);
+      return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+    }
+
+    function lerpColor(hexA, hexB, t) {
+      const a = hexToRgb(hexA);
+      const b = hexToRgb(hexB);
+      const r = Math.round(lerp(a[0], b[0], t));
+      const g = Math.round(lerp(a[1], b[1], t));
+      const bl = Math.round(lerp(a[2], b[2], t));
+      return `rgb(${r}, ${g}, ${bl})`;
+    }
+
+    function resizeCanvases() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = footer.getBoundingClientRect();
+      const w = Math.max(1, Math.round(rect.width));
+      const h = Math.max(1, Math.round(rect.height));
+
+      if (fxCanvas.width !== Math.round(w * dpr) || fxCanvas.height !== Math.round(h * dpr)) {
+        fxCanvas.width = Math.round(w * dpr);
+        fxCanvas.height = Math.round(h * dpr);
+      }
+
+      if (skyCanvas.width !== 64 || skyCanvas.height !== 64) {
+        skyCanvas.width = 64;
+        skyCanvas.height = 64;
+      }
+    }
+
+    function videoToScreen(vx, vy) {
+      const fRect = footer.getBoundingClientRect();
+      const vRect = video.getBoundingClientRect();
+      const W = vRect.width || fRect.width;
+      const H = vRect.height || fRect.height;
+      const scale = Math.max(W / SRC_W, H / SRC_H);
+      const renderedW = SRC_W * scale;
+      const renderedH = SRC_H * scale;
+      const offsetX = (vRect.left - fRect.left) + (W - renderedW) * 0.5;
+      const offsetY = (vRect.top - fRect.top) + (H - renderedH);
+      return {
+        x: offsetX + vx * scale,
+        y: offsetY + vy * scale,
+        scale,
+      };
+    }
+
+    function getPowerOCenter() {
+      const fRect = footer.getBoundingClientRect();
+      const oRect = powerO.getBoundingClientRect();
+      return {
+        x: (oRect.left - fRect.left) + oRect.width * 0.5,
+        y: (oRect.top - fRect.top) + oRect.height * 0.54,
+      };
+    }
+
+    function spawnOrb(now) {
+      const p0 = videoToScreen(CRT_CORE.x, CRT_CORE.y);
+      const p2 = getPowerOCenter();
+      const pCtrl = {
+        x: p0.x - 140,
+        y: p2.y + 90,
+      };
+      orb = {
+        startTime: now,
+        duration: 780,
+        p0,
+        pCtrl,
+        p2,
+      };
+    }
+
+    function triggerHaloDecay(now) {
+      setLit(0.9);
+      haloDecay = {
+        startTime: now,
+        duration: 900,
+      };
+    }
+
+    function safePlay(onSuccess) {
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise
+          .then(() => {
+            autoplayBlocked = false;
+            video.classList.add('is-ready');
+            if (onSuccess) onSuccess();
+          })
+          .catch(() => {
+            autoplayBlocked = true;
+            setState('IDLE_BOOT');
+          });
+      } else {
+        video.classList.add('is-ready');
+        if (onSuccess) onSuccess();
+      }
+    }
+
+    function seekAndPlay(targetTime, nextState) {
+      setState(nextState);
+      const startPlayback = () => {
+        try {
+          video.currentTime = targetTime;
+        } catch {
+          // Ignore seek errors before metadata completes
+        }
+        video.playbackRate = 1.0;
+        safePlay();
+      };
+
+      if (video.readyState >= 1) {
+        startPlayback();
+      } else {
+        video.addEventListener('loadedmetadata', startPlayback, { once: true });
+      }
+    }
+
+    function startBootSequence() {
+      if (prefersReducedMotion) return;
+      setLit(0);
+      haloDecay = null;
+      orb = null;
+      orbSpawnedThisCycle = false;
+      powerBtn.setAttribute('aria-pressed', 'true');
+      seekAndPlay(BOOT_START, 'BOOTING');
+    }
+
+    function startOfflineSequence() {
+      if (prefersReducedMotion) return;
+      orbSpawnedThisCycle = false;
+      powerBtn.setAttribute('aria-pressed', 'false');
+      setState('GOING_OFFLINE');
+      if (video.currentTime < ONLINE_PAUSE - 0.05) {
+        video.currentTime = ONLINE_PAUSE;
+      }
+      video.playbackRate = 1.0;
+      safePlay();
+    }
+
+    powerBtn.addEventListener('click', () => {
+      if (prefersReducedMotion) return;
+      if (autoplayBlocked || state === 'IDLE_BOOT') {
+        startBootSequence();
+        return;
+      }
+      if (state === 'GOING_OFFLINE' || state === 'BOOTING') {
+        return;
+      }
+      if (state === 'ONLINE_IDLE') {
+        startOfflineSequence();
+      } else if (state === 'OFFLINE_IDLE') {
+        startBootSequence();
+      }
+    });
+
+    // Fallback boot on first pointer interaction if autoplay was blocked
+    window.addEventListener(
+      'pointerdown',
+      (event) => {
+        if (autoplayBlocked && !prefersReducedMotion && !powerBtn.contains(event.target)) {
+          startBootSequence();
+        }
+      },
+      { passive: true }
+    );
+
+    function drawStarGlint(ctx, x, y, r, alpha) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
+      ctx.beginPath();
+      const inner = r * 0.22;
+      ctx.moveTo(0, -r);
+      ctx.quadraticCurveTo(inner, -inner, r, 0);
+      ctx.quadraticCurveTo(inner, inner, 0, r);
+      ctx.quadraticCurveTo(-inner, inner, -r, 0);
+      ctx.quadraticCurveTo(-inner, -inner, 0, -r);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function renderSkyCanvas() {
+      if (window.innerWidth > 760) return;
+
+      const progress = clamp01((video.currentTime || 0) / 5.0);
+      const drawFallback = () => {
+        const topColor =
+          progress < 0.55
+            ? lerpColor('#6fa8dc', '#2c3e66', progress / 0.55)
+            : lerpColor('#2c3e66', '#0b1021', (progress - 0.55) / 0.45);
+        const bottomColor =
+          progress < 0.55
+            ? lerpColor('#9bc2e6', '#3d517c', progress / 0.55)
+            : lerpColor('#3d517c', '#121933', (progress - 0.55) / 0.45);
+        const grad = skyCtx.createLinearGradient(0, 0, 0, skyCanvas.height);
+        grad.addColorStop(0, topColor);
+        grad.addColorStop(1, bottomColor);
+        skyCtx.fillStyle = grad;
+        skyCtx.fillRect(0, 0, skyCanvas.width, skyCanvas.height);
+      };
+
+      if (!skySamplingFailed && video.readyState >= 2 && video.videoWidth > 0) {
+        try {
+          skyCtx.drawImage(
+            video,
+            0,
+            0,
+            video.videoWidth,
+            12,
+            0,
+            0,
+            skyCanvas.width,
+            skyCanvas.height
+          );
+        } catch {
+          skySamplingFailed = true;
+          drawFallback();
+        }
+      } else {
+        drawFallback();
+      }
+    }
+
+    function renderFrame(now) {
+      if (prefersReducedMotion) return;
+
+      // State machine timeline transitions
+      if (state === 'BOOTING' && video.currentTime >= ONLINE_PAUSE) {
+        video.pause();
+        video.currentTime = ONLINE_PAUSE;
+        setState('ONLINE_IDLE');
+      } else if (state === 'GOING_OFFLINE') {
+        if (!orbSpawnedThisCycle && video.currentTime >= ORB_TRIGGER) {
+          orbSpawnedThisCycle = true;
+          spawnOrb(now);
+        }
+        if (video.ended || video.currentTime >= NIGHT_HOLD) {
+          video.pause();
+          if (!orbSpawnedThisCycle) {
+            orbSpawnedThisCycle = true;
+            spawnOrb(now);
+          }
+          setState('OFFLINE_IDLE');
+        }
+      }
+
+      // Halo decay animation (0.9 -> 0 over 900ms)
+      if (haloDecay) {
+        const elapsed = now - haloDecay.startTime;
+        const p = clamp01(elapsed / haloDecay.duration);
+        setLit(0.9 * (1 - p));
+        if (p >= 1) {
+          setLit(0);
+          haloDecay = null;
+        }
+      }
+
+      renderSkyCanvas();
+
+      // Clear and scale FX canvas
+      fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const cw = fxCanvas.width / dpr;
+      const ch = fxCanvas.height / dpr;
+      fxCtx.clearRect(0, 0, cw, ch);
+
+      // 1. CRT Scanline (active strictly in ONLINE_IDLE)
+      if (state === 'ONLINE_IDLE') {
+        const tl = videoToScreen(CRT_RECT.x1, CRT_RECT.y1);
+        const br = videoToScreen(CRT_RECT.x2, CRT_RECT.y2);
+        const rx = tl.x;
+        const ry = tl.y;
+        const rw = Math.max(0, br.x - tl.x);
+        const rh = Math.max(0, br.y - tl.y);
+
+        if (rw > 0 && rh > 0) {
+          const cycle = (now % 1800) / 1800;
+          const bandH = 52;
+          const bandY = ry - bandH + cycle * (rh + bandH);
+          const flicker = 0.095 + 0.025 * Math.sin(now * 0.021) * Math.cos(now * 0.013);
+          const alpha = Math.max(0.07, Math.min(0.12, flicker));
+
+          fxCtx.save();
+          fxCtx.beginPath();
+          fxCtx.rect(rx, ry, rw, rh);
+          fxCtx.clip();
+
+          const grad = fxCtx.createLinearGradient(0, bandY, 0, bandY + bandH);
+          grad.addColorStop(0, 'rgba(255, 255, 255, 0)');
+          grad.addColorStop(0.5, `rgba(255, 255, 255, ${alpha.toFixed(3)})`);
+          grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+
+          fxCtx.fillStyle = grad;
+          fxCtx.fillRect(rx, bandY, rw, bandH);
+          fxCtx.restore();
+        }
+      }
+
+      // 2. Sky Star Glints (10 in day -> 22 in night between 2.7s and 4.4s)
+      const nightProgress = clamp01(((video.currentTime || 0) - 2.7) / (4.4 - 2.7));
+      const activeStars = Math.round(lerp(10, 22, nightProgress));
+      const baseAlpha = lerp(0.28, 0.72, nightProgress);
+
+      for (let i = 0; i < activeStars; i++) {
+        const star = stars[i];
+        const pt = videoToScreen(star.vx, star.vy);
+        if (pt.x < -20 || pt.x > cw + 20 || pt.y < -20 || pt.y > ch + 20) continue;
+        const twinkle = 0.45 + 0.55 * Math.sin(now * 0.0018 * star.speed + star.phase);
+        const alpha = baseAlpha * twinkle;
+        drawStarGlint(fxCtx, pt.x, pt.y, star.size * (0.7 + 0.3 * twinkle), alpha);
+      }
+
+      // 3. Quadratic Bezier Glowing Orb flight (780ms, cubicInOut)
+      if (orb) {
+        const rawT = clamp01((now - orb.startTime) / orb.duration);
+        const t = cubicInOut(rawT);
+        const inv = 1 - t;
+        const x = inv * inv * orb.p0.x + 2 * inv * t * orb.pCtrl.x + t * t * orb.p2.x;
+        const y = inv * inv * orb.p0.y + 2 * inv * t * orb.pCtrl.y + t * t * orb.p2.y;
+
+        // Scale: 1.0 -> 1.45 at t=0.5 -> 0.4 at t=1.0
+        const scaleFactor =
+          rawT <= 0.5
+            ? lerp(1.0, 1.45, rawT / 0.5)
+            : lerp(1.45, 0.4, (rawT - 0.5) / 0.5);
+
+        const coreR = 3 * scaleFactor;
+        const haloR = 18 * scaleFactor;
+
+        const bloom = fxCtx.createRadialGradient(x, y, 0, x, y, haloR);
+        bloom.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
+        bloom.addColorStop(0.28, 'rgba(255, 255, 255, 0.55)');
+        bloom.addColorStop(1, 'rgba(255, 255, 255, 0)');
+
+        fxCtx.fillStyle = bloom;
+        fxCtx.beginPath();
+        fxCtx.arc(x, y, haloR, 0, Math.PI * 2);
+        fxCtx.fill();
+
+        fxCtx.fillStyle = '#ffffff';
+        fxCtx.beginPath();
+        fxCtx.arc(x, y, coreR, 0, Math.PI * 2);
+        fxCtx.fill();
+
+        if (rawT >= 1) {
+          orb = null;
+          triggerHaloDecay(now);
+        }
+      }
+
+      requestAnimationFrame(renderFrame);
+    }
+
+    function initMedia() {
+      if (prefersReducedMotion) {
+        footer.classList.add('is-revealed');
+        return;
+      }
+
+      const selectedSrc = window.innerWidth <= 900 ? VIDEO_720P : VIDEO_1080P;
+      video.crossOrigin = 'anonymous';
+      video.src = selectedSrc;
+      video.load();
+
+      video.addEventListener('canplay', () => {
+        video.classList.add('is-ready');
+      });
+
+      video.addEventListener('ended', () => {
+        if (state === 'GOING_OFFLINE') {
+          if (!orbSpawnedThisCycle) {
+            orbSpawnedThisCycle = true;
+            spawnOrb(performance.now());
+          }
+          setState('OFFLINE_IDLE');
+        }
+      });
+
+      resizeCanvases();
+      window.addEventListener('resize', resizeCanvases);
+      requestAnimationFrame(renderFrame);
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting && entry.intersectionRatio >= 0.35 && !hasObservedArrival) {
+              hasObservedArrival = true;
+              footer.classList.add('is-revealed');
+              startBootSequence();
+              observer.disconnect();
+            }
+          }
+        },
+        { threshold: 0.35 }
+      );
+
+      observer.observe(footer);
+    }
+
+    initMedia();
+  </script>
+</body>
+</html>

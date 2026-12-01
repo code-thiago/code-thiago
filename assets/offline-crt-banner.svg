@@ -1,0 +1,208 @@
+<svg width="1200" height="340" viewBox="0 0 1200 340" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="offline - Thiago Marques Boia - Software Engineer &amp; AI Systems Engineer">
+  <title>offline - code-thiago</title>
+  <defs>
+    <clipPath id="banner-clip">
+      <rect width="1200" height="340" rx="16" />
+    </clipPath>
+
+    <clipPath id="crt-screen-clip">
+      <rect x="812" y="132" width="168" height="114" rx="10" />
+    </clipPath>
+
+    <linearGradient id="sky-grad" x1="0" y1="0" x2="0" y2="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%">
+        <animate attributeName="stop-color" values="#4A86C8;#2C436E;#0A1022;#0A1022;#4A86C8" keyTimes="0;0.35;0.55;0.82;1" dur="14s" repeatCount="indefinite" />
+      </stop>
+      <stop offset="58%">
+        <animate attributeName="stop-color" values="#83B5E3;#4C5B85;#141E3A;#141E3A;#83B5E3" keyTimes="0;0.35;0.55;0.82;1" dur="14s" repeatCount="indefinite" />
+      </stop>
+      <stop offset="100%">
+        <animate attributeName="stop-color" values="#C8DEF0;#7B6A82;#1D2847;#1D2847;#C8DEF0" keyTimes="0;0.35;0.55;0.82;1" dur="14s" repeatCount="indefinite" />
+      </stop>
+    </linearGradient>
+
+    <linearGradient id="top-vignette" x1="0" y1="0" x2="0" y2="170" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.46" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="hill-far" x1="0" y1="225" x2="0" y2="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%">
+        <animate attributeName="stop-color" values="#567D4B;#334C38;#182722;#182722;#567D4B" keyTimes="0;0.35;0.55;0.82;1" dur="14s" repeatCount="indefinite" />
+      </stop>
+      <stop offset="100%">
+        <animate attributeName="stop-color" values="#345331;#1E3125;#0E1716;#0E1716;#345331" keyTimes="0;0.35;0.55;0.82;1" dur="14s" repeatCount="indefinite" />
+      </stop>
+    </linearGradient>
+
+    <linearGradient id="hill-near" x1="0" y1="255" x2="0" y2="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%">
+        <animate attributeName="stop-color" values="#6A9356;#3D593D;#1B2E24;#1B2E24;#6A9356" keyTimes="0;0.35;0.55;0.82;1" dur="14s" repeatCount="indefinite" />
+      </stop>
+      <stop offset="100%">
+        <animate attributeName="stop-color" values="#3F6235;#233928;#101C18;#101C18;#3F6235" keyTimes="0;0.35;0.55;0.82;1" dur="14s" repeatCount="indefinite" />
+      </stop>
+    </linearGradient>
+
+    <linearGradient id="crt-beige" x1="786" y1="108" x2="1008" y2="288" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E7DEC8" />
+      <stop offset="55%" stop-color="#D2C6AA" />
+      <stop offset="100%" stop-color="#B0A387" />
+    </linearGradient>
+
+    <linearGradient id="crt-bezel" x1="802" y1="122" x2="990" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#BFB398" />
+      <stop offset="100%" stop-color="#9A8E74" />
+    </linearGradient>
+
+    <linearGradient id="scanline-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+
+    <filter id="power-glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4.5" />
+    </filter>
+  </defs>
+
+  <style>
+    .star-twinkle {
+      animation: twinkle 3.6s ease-in-out infinite;
+    }
+    .star-twinkle-delay {
+      animation: twinkle 4.4s ease-in-out 1.4s infinite;
+    }
+    .power-halo-pulse {
+      animation: haloPulse 14s ease-in-out infinite;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 0.95; }
+    }
+    @keyframes haloPulse {
+      0%, 42% { opacity: 0.08; }
+      54% { opacity: 0.92; }
+      68%, 100% { opacity: 0.14; }
+    }
+  </style>
+
+  <g clip-path="url(#banner-clip)">
+    <!-- Sky background -->
+    <rect width="1200" height="340" fill="url(#sky-grad)" />
+
+    <!-- Stars fading in during night phase -->
+    <g>
+      <animate attributeName="opacity" values="0.22;0.52;0.95;0.95;0.22" keyTimes="0;0.35;0.55;0.82;1" dur="14s" repeatCount="indefinite" />
+      <path class="star-twinkle" d="M126 36 Q127.5 41 132 42 Q127.5 43 126 48 Q124.5 43 120 42 Q124.5 41 126 36 Z" fill="#FFFFFF" />
+      <path class="star-twinkle-delay" d="M294 52 Q295 55.5 298.5 56.5 Q295 57.5 294 61 Q293 57.5 289.5 56.5 Q293 55.5 294 52 Z" fill="#FFFFFF" />
+      <path class="star-twinkle" d="M482 30 Q483.5 34.5 488 36 Q483.5 37.5 482 42 Q480.5 37.5 476 36 Q480.5 34.5 482 30 Z" fill="#FFFFFF" />
+      <path class="star-twinkle-delay" d="M640 62 Q641.5 66 645.5 67.5 Q641.5 69 640 73 Q638.5 69 634.5 67.5 Q638.5 66 640 62 Z" fill="#FFFFFF" />
+      <path class="star-twinkle" d="M768 38 Q769.5 43 774.5 44.5 Q769.5 46 768 51 Q766.5 46 761.5 44.5 Q766.5 43 768 38 Z" fill="#FFFFFF" />
+      <path class="star-twinkle-delay" d="M912 28 Q913.5 33 918.5 34.5 Q913.5 36 912 41 Q910.5 36 905.5 34.5 Q910.5 33 912 28 Z" fill="#FFFFFF" />
+      <path class="star-twinkle" d="M1076 54 Q1077.5 59 1082.5 60.5 Q1077.5 62 1076 67 Q1074.5 62 1069.5 60.5 Q1074.5 59 1076 54 Z" fill="#FFFFFF" />
+      <path class="star-twinkle-delay" d="M1134 94 Q1135 97.5 1138.5 98.5 Q1135 99.5 1134 103 Q1133 99.5 1129.5 98.5 Q1133 97.5 1134 94 Z" fill="#FFFFFF" />
+      <circle cx="388" cy="78" r="1.4" fill="#FFFFFF" opacity="0.7" />
+      <circle cx="572" cy="48" r="1.6" fill="#FFFFFF" opacity="0.65" />
+      <circle cx="838" cy="74" r="1.3" fill="#FFFFFF" opacity="0.8" />
+      <circle cx="1014" cy="40" r="1.5" fill="#FFFFFF" opacity="0.75" />
+    </g>
+
+    <!-- Top readability vignette -->
+    <rect width="1200" height="170" fill="url(#top-vignette)" />
+
+    <!-- Grassy Hills -->
+    <path d="M0 264 Q310 218 620 258 T1200 240 L1200 340 L0 340 Z" fill="url(#hill-far)" />
+    <path d="M0 294 Q380 262 760 272 T1200 268 L1200 340 L0 340 Z" fill="url(#hill-near)" />
+
+    <!-- Subtle ground shadow under CRT -->
+    <ellipse cx="896" cy="304" rx="126" ry="16" fill="#0B130E" opacity="0.45" />
+
+    <!-- Vintage Beige CRT Monitor -->
+    <g id="vintage-crt">
+      <!-- Stand base -->
+      <path d="M838 286 L954 286 L968 302 L824 302 Z" fill="#ADA084" />
+      <rect x="868" y="274" width="56" height="14" rx="3" fill="#998C72" />
+
+      <!-- Main CRT chassis -->
+      <rect x="786" y="108" width="220" height="172" rx="18" fill="url(#crt-beige)" stroke="#8F836A" stroke-width="1.5" />
+      <!-- Inner bezel -->
+      <rect x="802" y="122" width="188" height="134" rx="13" fill="url(#crt-bezel)" />
+      <!-- Dark screen glass -->
+      <rect x="812" y="132" width="168" height="114" rx="10" fill="#10131A" />
+
+      <!-- CRT Color Bars & Scanline (visible during online phase, dims to black in night phase) -->
+      <g clip-path="url(#crt-screen-clip)">
+        <g>
+          <animate attributeName="opacity" values="0.92;0.92;0.04;0.04;0.92" keyTimes="0;0.42;0.54;0.82;1" dur="14s" repeatCount="indefinite" />
+          <rect x="812" y="132" width="24" height="84" fill="#E5E7EB" />
+          <rect x="836" y="132" width="24" height="84" fill="#FACC15" />
+          <rect x="860" y="132" width="24" height="84" fill="#22D3EE" />
+          <rect x="884" y="132" width="24" height="84" fill="#4ADE80" />
+          <rect x="908" y="132" width="24" height="84" fill="#E879F9" />
+          <rect x="932" y="132" width="24" height="84" fill="#F87171" />
+          <rect x="956" y="132" width="24" height="84" fill="#3B82F6" />
+          <rect x="812" y="216" width="168" height="30" fill="#1E293B" />
+          <rect x="812" y="216" width="56" height="30" fill="#0F172A" />
+          <rect x="868" y="216" width="56" height="30" fill="#334155" />
+          <rect x="924" y="216" width="56" height="30" fill="#111827" />
+
+          <!-- Moving CRT scanline band -->
+          <rect x="812" y="102" width="168" height="30" fill="url(#scanline-grad)">
+            <animate attributeName="y" from="102" to="252" dur="1.8s" repeatCount="indefinite" />
+          </rect>
+        </g>
+
+        <!-- Final point of light flash on power off -->
+        <circle cx="896" cy="189" r="3.5" fill="#FFFFFF">
+          <animate attributeName="opacity" values="0;0;0.95;0;0" keyTimes="0;0.45;0.50;0.56;1" dur="14s" repeatCount="indefinite" />
+        </circle>
+      </g>
+
+      <!-- CRT power LED & vents -->
+      <rect x="814" y="264" width="38" height="4" rx="2" fill="#8C8066" />
+      <circle cx="972" cy="266" r="3.5" fill="#34D399">
+        <animate attributeName="fill" values="#34D399;#34D399;#475569;#475569;#34D399" keyTimes="0;0.45;0.54;0.82;1" dur="14s" repeatCount="indefinite" />
+      </circle>
+    </g>
+
+    <!-- Left Content Block: Wordmark + Identity + Interactive CTA -->
+    <g transform="translate(68, 66)">
+      <!-- Power-button "o" + "ffline" wordmark -->
+      <g transform="translate(0, 6)">
+        <g class="power-halo-pulse" filter="url(#power-glow)" stroke="#FFFFFF" stroke-width="6.4" stroke-linecap="round" fill="none" transform="scale(0.86)">
+          <path d="M14.2 22.6 A19 19 0 1 0 35.8 22.6" />
+          <path d="M25 6.5 V33" />
+        </g>
+        <g stroke="#FFFFFF" stroke-width="4.6" stroke-linecap="round" fill="none" transform="scale(0.86)">
+          <path d="M14.2 22.6 A19 19 0 1 0 35.8 22.6" />
+          <path d="M25 6.5 V33" />
+        </g>
+        <text x="48" y="42" fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-size="56" font-weight="400" letter-spacing="-0.8">ffline</text>
+      </g>
+
+      <!-- Identity -->
+      <text x="2" y="96" fill="#FFFFFF" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="22" font-weight="600" letter-spacing="-0.2">
+        Thiago Marques Boia
+      </text>
+      <text x="2" y="122" fill="#E2E8F0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15.5" font-weight="400" letter-spacing="0.2">
+        Software Engineer &amp; AI Systems Engineer
+      </text>
+      <text x="2" y="148" fill="#CBD5E1" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="400">
+        Everything you need to know before you finally log off.
+      </text>
+
+      <!-- Interactive Trigger Pill -->
+      <g transform="translate(2, 174)">
+        <rect width="322" height="36" rx="18" fill="#0A0C10" fill-opacity="0.54" stroke="#FFFFFF" stroke-opacity="0.34" />
+        <circle cx="20" cy="18" r="4" fill="#34D399" />
+        <text x="34" y="22.5" fill="#FFFFFF" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="500" letter-spacing="0.6">
+          CLICK TO LAUNCH LIVE INTERACTIVE CRT
+        </text>
+      </g>
+    </g>
+
+    <!-- Subtle outer border -->
+    <rect x="0.5" y="0.5" width="1199" height="339" rx="15.5" stroke="#FFFFFF" stroke-opacity="0.14" />
+  </g>
+</svg>
